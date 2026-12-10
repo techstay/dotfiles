@@ -3,12 +3,9 @@ dotfiles.root = "~/.dotfiles"
 dotfiles.default_mode = "symlink"
 
 [tools]
-# Runtimes and package managers
 node = "lts"
 pnpm = "latest"
 lua = "latest"
-
-# Modern CLI utilities
 fzf = "latest"
 fd = "latest"
 eza = "latest"
@@ -18,8 +15,6 @@ btop = "latest"
 delta = "latest"
 dust = "latest"
 tealdeer = "latest"
-
-# Shell prompt and git tools
 starship = "latest"
 lazygit = "latest"
 jujutsu = "latest"
@@ -29,43 +24,159 @@ description = "Install system packages, fonts, fcitx5 addons, and deploy configs
 run = "~/.dotfiles/scripts/setup.sh"
 
 [dotfiles]
-# Terminals
-"~/.config/alacritty/alacritty.yml" = "~/.dotfiles/.config/alacritty/alacritty.yml"
-"~/.config/ghostty/config" = "~/.dotfiles/.config/ghostty/config"
-"~/.config/kitty/kitty.conf" = "~/.dotfiles/.config/kitty/kitty.conf"
-
-# Editor
-"~/.config/zed/settings.json" = "~/.dotfiles/.config/zed/settings.json"
-
-# Shells & Prompt
-"~/.config/fish/config.fish" = "~/.dotfiles/.config/fish/config.fish"
-"~/.zimrc" = "~/.dotfiles/.zimrc"
-"~/.zshrc" = "~/.dotfiles/.zshrc"
-"~/.p10k.zsh" = "~/.dotfiles/.p10k.zsh"
-
-# Git & VCS
-"~/.gitconfig" = "~/.dotfiles/.gitconfig"
-"~/.config/gitmoji-nodejs/config.json" = "~/.dotfiles/.config/gitmoji-nodejs/config.json"
-
-# System, Fonts & Network
-"~/.config/environment.d/im.conf" = "~/.dotfiles/.config/environment.d/im.conf"
-"~/.config/fastfetch/config.jsonc" = "~/.dotfiles/.config/fastfetch/config.jsonc"
-"~/.config/fontconfig/fonts.conf" = "~/.dotfiles/.config/fontconfig/fonts.conf"
-"~/.proxy.sh" = "~/.dotfiles/.proxy.sh"
-"~/.ssh/config" = "~/.dotfiles/.ssh/config"
-
-# Mise configuration files
+# ==============================================================================
+# 1. Cross-platform Universal Entries (Same target path on all systems)
+# ==============================================================================
+"~/.gitconfig" = { source = "~/.dotfiles/.gitconfig.tera", mode = "template" }
+"~/.config/starship.toml" = "~/.dotfiles/.config/starship.toml"
+"~/.gitignore" = "~/.dotfiles/.gitignore"
+"~/.config/git/attributes" = "~/.dotfiles/.config/git/attributes"
 "~/.config/mise/config.toml" = "~/.dotfiles/.config/mise/config.toml"
-"~/.config/mise/mise.kde.toml" = "~/.dotfiles/.config/mise/mise.kde.toml"
-"~/.config/mise/mise.gnome.toml" = "~/.dotfiles/.config/mise/mise.gnome.toml"
+"~/.ssh/config" = "~/.dotfiles/.ssh/config"
+"~/.bashrc" = "~/.dotfiles/.bashrc"
+"~/.elvish/rc.elv" = "~/.dotfiles/.elvish/rc.elv"
 
-# Fcitx5 & Rime
-"~/.config/fcitx5/conf/classicui.conf" = "~/.dotfiles/.config/fcitx5/conf/classicui.conf"
-"~/.config/fcitx5/conf/notifications.conf" = "~/.dotfiles/.config/fcitx5/conf/notifications.conf"
-"~/.config/fcitx5/config" = "~/.dotfiles/.config/fcitx5/config"
-"~/.config/fcitx5/profile" = "~/.dotfiles/.config/fcitx5/profile"
-"~/.local/share/fcitx5/rime/default.custom.yaml" = "~/.dotfiles/.local/share/fcitx5/rime/default.custom.yaml"
-"~/.local/share/fcitx5/rime/double_pinyin_flypy.custom.yaml" = "~/.dotfiles/.local/share/fcitx5/rime/double_pinyin_flypy.custom.yaml"
-"~/.local/share/fcitx5/rime/rime_mint.custom.yaml" = "~/.dotfiles/.local/share/fcitx5/rime/rime_mint.custom.yaml"
-"~/.local/share/fcitx5/rime/rime_mint_flypy.custom.yaml" = "~/.dotfiles/.local/share/fcitx5/rime/rime_mint_flypy.custom.yaml"
-"~/.local/share/fcitx5/rime/weasel.custom.yaml" = "~/.dotfiles/.local/share/fcitx5/rime/weasel.custom.yaml"
+# ==============================================================================
+# 2. Cross-platform Multi-variant Entries (Dispatched via target variants)
+# ==============================================================================
+[dotfiles."powershell-profile"]
+source = "~/.dotfiles/powershell/profile.ps1"
+variants = [
+  { os = "windows", target = "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" }
+]
+
+[dotfiles."powershell-legacy"]
+source = "~/.dotfiles/powershell/profile.ps1"
+variants = [
+  { os = "windows", target = "~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1" }
+]
+
+[dotfiles."powershell-module-handykit"]
+source = "~/.dotfiles/powershell/Modules/HandyKit"
+variants = [
+  { os = "windows", target = "~/Documents/PowerShell/Modules/HandyKit" }
+]
+
+[dotfiles."powershell-module-handykit-legacy"]
+source = "~/.dotfiles/powershell/Modules/HandyKit"
+variants = [
+  { os = "windows", target = "~/Documents/WindowsPowerShell/Modules/HandyKit" }
+]
+
+[dotfiles."windows-terminal"]
+source = "~/.dotfiles/windows-terminal/settings.json"
+variants = [
+  { os = "windows", target = "~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" }
+]
+
+[dotfiles."clink-oh-my-posh"]
+source = "~/.dotfiles/clink/oh-my-posh.lua"
+variants = [
+  { os = "windows", target = "~/AppData/Local/clink/oh-my-posh.lua" }
+]
+
+[dotfiles."traffic-monitor"]
+source = "~/.dotfiles/traffic-monitor/config.ini"
+variants = [
+  { os = "windows", target = "~/AppData/Roaming/TrafficMonitor/config.ini" }
+]
+
+[dotfiles."rime-default"]
+source = "~/.dotfiles/rime/default.custom.yaml"
+variants = [
+  { os = "windows", target = "~/AppData/Roaming/rime/default.custom.yaml" },
+  { os = "linux",   target = "~/.local/share/fcitx5/rime/default.custom.yaml" }
+]
+
+[dotfiles."rime-flypy"]
+source = "~/.dotfiles/rime/double_pinyin_flypy.custom.yaml"
+variants = [
+  { os = "windows", target = "~/AppData/Roaming/rime/double_pinyin_flypy.custom.yaml" },
+  { os = "linux",   target = "~/.local/share/fcitx5/rime/double_pinyin_flypy.custom.yaml" }
+]
+
+[dotfiles."rime-weasel"]
+source = "~/.dotfiles/rime/weasel.custom.yaml"
+variants = [
+  { os = "windows", target = "~/AppData/Roaming/rime/weasel.custom.yaml" },
+  { os = "linux",   target = "~/.local/share/fcitx5/rime/weasel.custom.yaml" }
+]
+
+# ==============================================================================
+# 3. Linux-exclusive Entries (Deployed only on Linux, skipped on Windows)
+# ==============================================================================
+[dotfiles."alacritty"]
+source = "~/.dotfiles/.config/alacritty/alacritty.yml"
+variants = [{ os = "linux", target = "~/.config/alacritty/alacritty.yml" }]
+
+[dotfiles."ghostty"]
+source = "~/.dotfiles/.config/ghostty/config"
+variants = [{ os = "linux", target = "~/.config/ghostty/config" }]
+
+[dotfiles."kitty"]
+source = "~/.dotfiles/.config/kitty/kitty.conf"
+variants = [{ os = "linux", target = "~/.config/kitty/kitty.conf" }]
+
+[dotfiles."fish"]
+source = "~/.dotfiles/.config/fish/config.fish"
+variants = [{ os = "linux", target = "~/.config/fish/config.fish" }]
+
+[dotfiles."zshrc"]
+source = "~/.dotfiles/.zshrc"
+variants = [{ os = "linux", target = "~/.zshrc" }]
+
+[dotfiles."zimrc"]
+source = "~/.dotfiles/.zimrc"
+variants = [{ os = "linux", target = "~/.zimrc" }]
+
+[dotfiles."p10k"]
+source = "~/.dotfiles/.p10k.zsh"
+variants = [{ os = "linux", target = "~/.p10k.zsh" }]
+
+[dotfiles."zed"]
+source = "~/.dotfiles/.config/zed/settings.json"
+variants = [{ os = "linux", target = "~/.config/zed/settings.json" }]
+
+[dotfiles."im-conf"]
+source = "~/.dotfiles/.config/environment.d/im.conf"
+variants = [{ os = "linux", target = "~/.config/environment.d/im.conf" }]
+
+[dotfiles."fastfetch"]
+source = "~/.dotfiles/.config/fastfetch/config.jsonc"
+variants = [{ os = "linux", target = "~/.config/fastfetch/config.jsonc" }]
+
+[dotfiles."fontconfig"]
+source = "~/.dotfiles/.config/fontconfig/fonts.conf"
+variants = [{ os = "linux", target = "~/.config/fontconfig/fonts.conf" }]
+
+[dotfiles."mise-gnome"]
+source = "~/.dotfiles/.config/mise/mise.gnome.toml"
+variants = [{ os = "linux", target = "~/.config/mise/mise.gnome.toml" }]
+
+[dotfiles."mise-kde"]
+source = "~/.dotfiles/.config/mise/mise.kde.toml"
+variants = [{ os = "linux", target = "~/.config/mise/mise.kde.toml" }]
+
+[dotfiles."fcitx5-classicui"]
+source = "~/.dotfiles/.config/fcitx5/conf/classicui.conf"
+variants = [{ os = "linux", target = "~/.config/fcitx5/conf/classicui.conf" }]
+
+[dotfiles."fcitx5-notifications"]
+source = "~/.dotfiles/.config/fcitx5/conf/notifications.conf"
+variants = [{ os = "linux", target = "~/.config/fcitx5/conf/notifications.conf" }]
+
+[dotfiles."fcitx5-config"]
+source = "~/.dotfiles/.config/fcitx5/config"
+variants = [{ os = "linux", target = "~/.config/fcitx5/config" }]
+
+[dotfiles."fcitx5-profile"]
+source = "~/.dotfiles/.config/fcitx5/profile"
+variants = [{ os = "linux", target = "~/.config/fcitx5/profile" }]
+
+[dotfiles."rime-mint"]
+source = "~/.dotfiles/rime/rime_mint.custom.yaml"
+variants = [{ os = "linux", target = "~/.local/share/fcitx5/rime/rime_mint.custom.yaml" }]
+
+[dotfiles."rime-mint-flypy"]
+source = "~/.dotfiles/rime/rime_mint_flypy.custom.yaml"
+variants = [{ os = "linux", target = "~/.local/share/fcitx5/rime/rime_mint_flypy.custom.yaml" }]

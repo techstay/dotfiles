@@ -1,0 +1,22 @@
+patch:
+  # 输入时在编码位置显示带声调的全拼（声起）
+  "switches/@3/reset": 1
+  "menu/page_size": 9
+  #　云拼音模块，试了一下不太好用
+  # "engine/processors/+":
+  #   - lua_processor@cloud_pinyin_processor
+  # "engine/translators/+":
+  #   - lua_translator@cloud_pinyin_translator
+
+  # 万象语言模型
+  "grammar/language": wanxiang-lts-zh-hans
+  "grammar/collocation_max_length": 8
+  "grammar/collocation_min_length": 2
+  "grammar/collocation_penalty": -16
+  "grammar/non_collocation_penalty": -8
+  "grammar/weak_collocation_penalty": -100
+  "grammar/rear_penalty": -20
+  # translator 内加载
+  "translator/contextual_suggestions": true
+  "translator/max_homophones": 7
+  "translator/max_homographs": 7

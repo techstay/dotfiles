@@ -1,0 +1,380 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions":
+    [
+        {
+            "command":
+            {
+                "action": "copy",
+                "singleLine": false
+            },
+            "id": "User.copy.644BA8F2"
+        },
+        {
+            "command": "paste",
+            "id": "User.paste"
+        },
+        {
+            "command": "find",
+            "id": "User.find"
+        },
+        {
+            "command":
+            {
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
+            },
+            "id": "User.splitPane.A6751878"
+        }
+    ],
+    "autoHideWindow": false,
+    "centerOnLaunch": true,
+    "compatibility.allowHeadless": true,
+    "compatibility.enableUnfocusedAcrylic": false,
+    "copyFormatting": "none",
+    "copyOnSelect": true,
+    "defaultInputScope": "alphanumericHalfWidth",
+    "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "initialCols": 120,
+    "keybindings":
+    [
+        {
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
+        },
+        {
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
+        },
+        {
+            "id": "User.paste",
+            "keys": "ctrl+v"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
+        }
+    ],
+    "language": "zh-Hans",
+    "newTabMenu":
+    [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles":
+    {
+        "defaults":
+        {
+            "adjustIndistinguishableColors": "automatic",
+            "colorScheme": "Catppuccin Mocha",
+            "experimental.retroTerminalEffect": false,
+            "font":
+            {
+                "face": "MesloLGS Nerd Font Mono",
+                "size": 10,
+                "weight": "normal"
+            },
+            "opacity": 85,
+            "padding": "8",
+            "startingDirectory": "%USERPROFILE%/Desktop",
+            "useAcrylic": true
+        },
+        "list":
+        [
+            {
+                "guid": "{d4cc6290-87f4-5982-add9-e7fa2ea200b7}",
+                "hidden": false,
+                "name": "archlinux",
+                "source": "Microsoft.WSL"
+            },
+            {
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore"
+            },
+            {
+                "commandline": "gsudo \"C:/Program Files/PowerShell/7/pwsh.exe\"",
+                "guid": "{41dd7a51-f0e1-4420-a2ec-1a7130b7e950}",
+                "hidden": false,
+                "icon": "C:\\Program Files\\PowerShell\\7\\assets\\Powershell_av_colors.ico",
+                "name": "PowerShell Elevated"
+            },
+            {
+                "commandline": "C:/msys64/msys2_shell.cmd -defterm -here -no-start -msys",
+                "guid": "{7b40974b-ef3a-44e2-8959-54378f72a4ff}",
+                "icon": "C:/msys64/msys2.ico",
+                "name": "MSYS2 MSYS"
+            },
+            {
+                "commandline": "C:/msys64/msys2_shell.cmd -defterm -here -no-start -ucrt64",
+                "guid": "{1c4cca8d-dfcc-447a-931b-7a13c976937f}",
+                "icon": "C:/msys64/ucrt64.ico",
+                "name": "MSYS2 UCRT64"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": false,
+                "name": "Windows PowerShell"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "Command Prompt"
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "hidden": false,
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure"
+            },
+            {
+                "guid": "{98e44452-22c9-5e67-b3cf-6f97d435e3be}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{1990c459-3334-5ed0-90e8-a903c4e1b703}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{47302f9c-1ac4-566c-aa3e-8cf29889d6ab}",
+                "hidden": false,
+                "name": "Nushell",
+                "source": "nu"
+            },
+            {
+                "commandline": "%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy ByPass -NoExit -Command \"& 'C:\\Users\\techs\\scoop\\apps\\miniconda3\\26.1.1-1\\shell\\condabin\\conda-hook.ps1' ; conda activate 'C:\\Users\\techs\\scoop\\apps\\miniconda3\\26.1.1-1' \"",
+                "guid": "{1c95be77-13d1-5734-ace2-06c8932bd83d}",
+                "icon": "C:\\Users\\techs\\scoop\\apps\\miniconda3\\26.1.1-1\\Menu\\anaconda_powershell_prompt.ico",
+                "name": "Anaconda PowerShell Prompt (26.1.1-1)",
+                "startingDirectory": "C:\\Users\\techs"
+            },
+            {
+                "commandline": "%WINDIR%\\System32\\cmd.exe \"/K\" C:\\Users\\techs\\scoop\\apps\\miniconda3\\26.1.1-1\\Scripts\\activate.bat C:\\Users\\techs\\scoop\\apps\\miniconda3\\26.1.1-1",
+                "guid": "{1a8096fb-73fc-5743-9283-477a51a1d863}",
+                "icon": "C:\\Users\\techs\\scoop\\apps\\miniconda3\\26.1.1-1\\Menu\\anaconda_prompt.ico",
+                "name": "Anaconda Prompt (26.1.1-1)",
+                "startingDirectory": "C:\\Users\\techs"
+            },
+            {
+                "guid": "{90cb6244-879f-5f14-8107-422a8e21c01f}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{31988440-41ff-5098-a852-132a241b6f7e}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{16208362-94fc-5b1f-a491-5b2624d5ab56}",
+                "hidden": true,
+                "name": "Visual Studio Debug Console",
+                "source": "VSDebugConsole"
+            }
+        ]
+    },
+    "rendering.graphicsAPI": "direct3d11",
+    "schemes":
+    [
+        {
+            "background": "#1E1E2E",
+            "black": "#45475A",
+            "blue": "#89B4FA",
+            "brightBlack": "#585B70",
+            "brightBlue": "#89B4FA",
+            "brightCyan": "#94E2D5",
+            "brightGreen": "#A6E3A1",
+            "brightPurple": "#F5C2E7",
+            "brightRed": "#F38BA8",
+            "brightWhite": "#A6ADC8",
+            "brightYellow": "#F9E2AF",
+            "cursorColor": "#F5E0DC",
+            "cyan": "#94E2D5",
+            "foreground": "#CDD6F4",
+            "green": "#A6E3A1",
+            "name": "Catppuccin Mocha",
+            "purple": "#F5C2E7",
+            "red": "#F38BA8",
+            "selectionBackground": "#585B70",
+            "white": "#BAC2DE",
+            "yellow": "#F9E2AF"
+        },
+        {
+            "background": "#000000",
+            "black": "#080200",
+            "blue": "#288AD6",
+            "brightBlack": "#6F6B68",
+            "brightBlue": "#278AD6",
+            "brightCyan": "#27DEDE",
+            "brightGreen": "#16C98D",
+            "brightPurple": "#D34590",
+            "brightRed": "#FA5E5B",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FEEF6D",
+            "cursorColor": "#B4B1B1",
+            "cyan": "#28DDDE",
+            "foreground": "#FFFFFF",
+            "green": "#16C98D",
+            "name": "Chester",
+            "purple": "#D34590",
+            "red": "#FA5E5B",
+            "selectionBackground": "#67747C",
+            "white": "#E7E7E7",
+            "yellow": "#FFC83F"
+        },
+        {
+            "background": "#000000",
+            "black": "#000000",
+            "blue": "#81A1C1",
+            "brightBlack": "#3B4252",
+            "brightBlue": "#81A1C1",
+            "brightCyan": "#8FBCBB",
+            "brightGreen": "#A3BE8C",
+            "brightPurple": "#B48EAD",
+            "brightRed": "#BF616A",
+            "brightWhite": "#ECEFF4",
+            "brightYellow": "#EBCB8B",
+            "cursorColor": "#D8DEE9",
+            "cyan": "#88C0D0",
+            "foreground": "#D8DEE9",
+            "green": "#A3BE8C",
+            "name": "Deep Ocean Black",
+            "purple": "#B48EAD",
+            "red": "#BF616A",
+            "selectionBackground": "#1E272E",
+            "white": "#D8DEE9",
+            "yellow": "#EBCB8B"
+        },
+        {
+            "background": "#282A36",
+            "black": "#21222C",
+            "blue": "#BD93F9",
+            "brightBlack": "#6272A4",
+            "brightBlue": "#D6ACFF",
+            "brightCyan": "#A4FFFF",
+            "brightGreen": "#69FF94",
+            "brightPurple": "#FF92DF",
+            "brightRed": "#FF6E6E",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FFFFA5",
+            "cursorColor": "#F8F8F2",
+            "cyan": "#8BE9FD",
+            "foreground": "#F8F8F2",
+            "green": "#50FA7B",
+            "name": "Dracula",
+            "purple": "#FF79C6",
+            "red": "#FF5555",
+            "selectionBackground": "#44475A",
+            "white": "#F8F8F2",
+            "yellow": "#F1FA8C"
+        },
+        {
+            "background": "#0C1014",
+            "black": "#0C1014",
+            "blue": "#2A84D2",
+            "brightBlack": "#5C5C5C",
+            "brightBlue": "#5DA9F9",
+            "brightCyan": "#5DF4FF",
+            "brightGreen": "#59E348",
+            "brightPurple": "#E86AFF",
+            "brightRed": "#FF4343",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FCE94F",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#21B1B3",
+            "foreground": "#FFFFFF",
+            "green": "#33BC5E",
+            "name": "Gotham",
+            "purple": "#804CA0",
+            "red": "#C23631",
+            "selectionBackground": "#1A242F",
+            "white": "#BBBBBB",
+            "yellow": "#B8860B"
+        },
+        {
+            "background": "#000000",
+            "black": "#000000",
+            "blue": "#6495ED",
+            "brightBlack": "#808080",
+            "brightBlue": "#87CEEB",
+            "brightCyan": "#7FFFD4",
+            "brightGreen": "#90EE90",
+            "brightPurple": "#EE82EE",
+            "brightRed": "#FF6B6B",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FFEC8B",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#40E0D0",
+            "foreground": "#C0C0C0",
+            "green": "#9ACD32",
+            "name": "Pure Black",
+            "purple": "#DA70D6",
+            "red": "#CD5C5C",
+            "selectionBackground": "#333333",
+            "white": "#C0C0C0",
+            "yellow": "#FFD700"
+        },
+        {
+            "background": "#191724",
+            "black": "#26233A",
+            "blue": "#9CCFD8",
+            "brightBlack": "#908CAA",
+            "brightBlue": "#9CCFD8",
+            "brightCyan": "#EBBCBA",
+            "brightGreen": "#31748F",
+            "brightPurple": "#C4A7E7",
+            "brightRed": "#EB6F92",
+            "brightWhite": "#E0DEF4",
+            "brightYellow": "#F6C177",
+            "cursorColor": "#6E6A86",
+            "cyan": "#EBBCBA",
+            "foreground": "#E0DEF4",
+            "green": "#31748F",
+            "name": "Ros\u00e9 Pine",
+            "purple": "#C4A7E7",
+            "red": "#EB6F92",
+            "selectionBackground": "#403D52",
+            "white": "#E0DEF4",
+            "yellow": "#F6C177"
+        },
+        {
+            "background": "#000000",
+            "black": "#000000",
+            "blue": "#1E88E5",
+            "brightBlack": "#424242",
+            "brightBlue": "#42A5F5",
+            "brightCyan": "#26C6DA",
+            "brightGreen": "#66BB6A",
+            "brightPurple": "#AB47BC",
+            "brightRed": "#EF5350",
+            "brightWhite": "#E0E0E0",
+            "brightYellow": "#FFCA28",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#00ACC1",
+            "foreground": "#B3B3B3",
+            "green": "#43A047",
+            "name": "Void Dark",
+            "purple": "#8E24AA",
+            "red": "#E53935",
+            "selectionBackground": "#1A1A1A",
+            "white": "#B3B3B3",
+            "yellow": "#FFB300"
+        }
+    ],
+    "tabWidthMode": "equal",
+    "theme": "dark",
+    "themes": [],
+    "useAcrylicInTabRow": true
+}
