@@ -1,8 +1,33 @@
+<div align="center">
+
 # dotfiles
 
+**Cross-platform personal dotfiles & NixOS Flake configuration**
+
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+[![Last Commit](https://img.shields.io/github/last-commit/techstay/dotfiles?style=for-the-badge&logo=github&color=181717)](https://github.com/techstay/dotfiles/commits/main)
+[![Repo Size](https://img.shields.io/github/repo-size/techstay/dotfiles?style=for-the-badge&logo=git&color=F05032)](https://github.com/techstay/dotfiles)
+[![Commit Activity](https://img.shields.io/github/commit-activity/m/techstay/dotfiles?style=for-the-badge&color=2EA44F)](https://github.com/techstay/dotfiles/pulse)
+
+[![NixOS](https://img.shields.io/badge/NixOS-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org/)
+[![Windows 11](https://img.shields.io/badge/Windows_11-0078D6?style=for-the-badge&logo=windows-11&logoColor=white)](https://www.microsoft.com/windows)
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org/)
+[![Fedora](https://img.shields.io/badge/Fedora-51A2DA?style=for-the-badge&logo=fedora&logoColor=white)](https://fedoraproject.org/)
+
+[![Managed with mise](https://img.shields.io/badge/mise-F34F29?style=for-the-badge&logo=rust&logoColor=white)](https://mise.jdx.dev/)
+[![Jujutsu](https://img.shields.io/badge/Jujutsu_(jj)-000000?style=for-the-badge&logo=git&logoColor=white)](https://jj-vcs.github.io/jj/)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/powershell/)
+[![Zsh](https://img.shields.io/badge/Zsh-F15A24?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.zsh.org/)
+[![Rime](https://img.shields.io/badge/Rime-1CC883?style=for-the-badge&logo=google-translate&logoColor=white)](https://rime.im/)
+
+</div>
+
+---
+
 Personal dotfiles and NixOS system configuration repository:
-- **NixOS (Primary)**: Fully declarative system + user environment managed with **NixOS Flake + Home Manager**, directly mounting the native dotfiles in this repository.
-- **Arch Linux / Fedora / Other Linux**: Declarative toolchains and modular desktop dotfile symlinks managed with [mise](https://mise.jdx.dev/).
+- **NixOS (Primary)**: Declarative system and user environment managed with **NixOS Flake + Home Manager**, directly mounting native dotfiles from this repository.
+- **Windows 11 / Arch Linux / Fedora**: Cross-platform toolchains, Tera-rendered templates, and symlinks managed with [mise](https://mise.jdx.dev/).
 
 ---
 
@@ -24,7 +49,7 @@ On NixOS, the entire system (kernel, packages, fonts, input method framework, th
 │   │   ├── base.nix                          # China binary caches, locale, SSH/GPG, fonts, CLI & dev packages
 │   │   └── desktop-gnome.nix                 # GNOME, PipeWire, fcitx5+rime, WhiteSur/Tela, 13 extensions
 │   └── home/
-│       ├── default.nix                       # Mounts native dotfiles from repo root + Mint Dark Green theme
+│       ├── default.nix                       # Mounts native dotfiles, renders .gitconfig.tera & Mint Dark Green theme
 │       └── gnome-dconf.nix                   # Declarative GNOME dconf (theme, extensions, 200% scale, animations)
 ```
 
@@ -62,56 +87,50 @@ sudo nixos-rebuild switch --rollback
 
 ---
 
-## 🚀 Quick Start (Non-NixOS Linux via mise)
+## 🚀 Quick Start (Windows 11 & Non-NixOS Linux via mise)
 
-### 1. Install mise
+### 1. Install `mise`
 
-If `mise` is not installed on your system:
-
-```bash
-curl https://mise.run | sh
-
-# Ensure ~/.local/bin is in your PATH (configured in ~/.zshrc and ~/.config/fish/config.fish)
-export PATH="$HOME/.local/bin:$PATH"
-```
+- **Linux / macOS**:
+  ```bash
+  curl https://mise.run | sh
+  export PATH="$HOME/.local/bin:$PATH"
+  ```
+- **Windows 11** (via Scoop or Winget):
+  ```powershell
+  scoop install mise
+  ```
 
 ### 2. Clone the Repository
-
-Clone this repository into `~/.dotfiles`:
 
 ```bash
 git clone git@github.com:techstay/dotfiles.git ~/.dotfiles
 ```
 
-### 3. Install Toolchains, Dependencies & Deploy Dotfiles
-
-Navigate to the repository directory, then run the setup task or execute commands:
+### 3. Install Toolchains & Deploy Dotfiles
 
 ```bash
 cd ~/.dotfiles
 
-# Run full setup (auto-detects distribution & desktop environment)
+# Linux: install system packages, fonts, and deploy dotfiles
 mise run setup
 
-# Or perform steps individually:
-# 1. Install declared toolchains (Node, pnpm, starship, bat, ripgrep, btop, lazygit, etc.)
-mise install
-
-# 2. Deploy all dotfile symlinks to $HOME and ~/.config (respecting MISE_ENV)
-mise dot apply
+# Cross-platform manual steps (Windows & Linux):
+mise install        # Install declared CLI toolchains (delta, eza, bat, ripgrep, starship, jj, etc.)
+mise dot apply      # Deploy symlinks & render Tera templates (.gitconfig.tera -> ~/.gitconfig)
 ```
 
 ---
 
 ## 🖥️ Modular Desktop Architecture (`MISE_ENV`)
 
-Configurations are strictly decoupled between **General Base**, **KDE Plasma**, and **GNOME** desktop environments:
+On non-NixOS Linux systems, configurations are decoupled between **General Base**, **KDE Plasma**, and **GNOME** desktop environments:
 
-```
+```text
 ~/.dotfiles/
 ├── .config/
 │   ├── mise/
-│   │   ├── config.toml       # Base configuration: tools, shell, terminals, editors
+│   │   ├── config.toml       # Base configuration: tools, shell, terminals, editors, OS variants
 │   │   ├── mise.kde.toml     # KDE Plasma 6: KWin effects, tiling, shortcuts, fcitx5 tasks
 │   │   └── mise.gnome.toml   # GNOME: Burn My Windows extension profiles
 │   ├── kde/
@@ -120,13 +139,10 @@ Configurations are strictly decoupled between **General Base**, **KDE Plasma**, 
 │   └── burn-my-windows/      # GNOME window animation profiles
 ```
 
-The desktop environment is automatically detected in `~/.zshrc` and `config.fish` (`MISE_ENV=kde` or `MISE_ENV=gnome`). You can also specify it explicitly:
+The desktop environment is automatically detected in `~/.zshrc` and `config.fish` (`MISE_ENV=kde` or `MISE_ENV=gnome`), or can be specified explicitly:
 
 ```bash
-# Apply KDE configuration
 MISE_ENV=kde mise dot apply
-
-# Apply GNOME configuration
 MISE_ENV=gnome mise dot apply
 ```
 
@@ -134,54 +150,47 @@ MISE_ENV=gnome mise dot apply
 
 ## 📦 Managed Configurations
 
-The repository manages core configurations separated by concern:
-
-| Category | Target Path | Layer | Description |
+| Category | Target Path | Layer / OS | Description |
 | :--- | :--- | :--- | :--- |
-| **NixOS System & Home Manager** | `flake.nix`, `nixos/` | NixOS | Reproducible NixOS 26.11 system modules, Home Manager file mounts & GNOME `dconf` |
-| **Tool & Dotfile Management** | `~/.config/mise/config.toml` | Base | Mise tools definition and base dotfile mappings |
-| | `~/.config/mise/mise.kde.toml` | KDE Layer | KDE Plasma 6 specific configurations & maintenance tasks |
+| **NixOS System & Home Manager** | `flake.nix`, `nixos/` | NixOS | Reproducible NixOS 26.11 modules, Home Manager mounts, and GNOME `dconf` |
+| **Tool & Dotfile Management** | `~/.config/mise/config.toml`, `scripts/setup.sh` | Cross-platform | Mise toolchains, Tera templates, OS-dispatched variants, and Linux setup script |
+| | `~/.config/mise/mise.kde.toml` | KDE Layer | KDE Plasma 6 configurations and maintenance tasks |
 | | `~/.config/mise/mise.gnome.toml` | GNOME Layer | GNOME Shell extension profiles |
+| **Windows Environment** | `~/Documents/{PowerShell,WindowsPowerShell}/Microsoft.PowerShell_profile.ps1` | Windows | Unified PowerShell 5.1 & 7 profile (`powershell/profile.ps1`) with `eza`/`bat`/`rg` aliases, `z.lua`, `ssh-copy-id`, and deferred Oh My Posh |
+| | `~/Documents/{PowerShell,WindowsPowerShell}/Modules/HandyKit` | Windows | Custom PowerShell utility module (`Set-IPProfile`, `Get-ProgramsWithPorts`, `Add-AutoStartTask`, `Remove-ToRecycleBin`, etc.) |
+| | `~/AppData/Local/Packages/Microsoft.WindowsTerminal_*/LocalState/settings.json` | Windows | Windows Terminal settings and profiles |
+| | `~/AppData/Local/clink/oh-my-posh.lua` | Windows | Clink Oh My Posh prompt integration for `cmd.exe` |
+| | `~/AppData/Roaming/TrafficMonitor/config.ini` | Windows | TrafficMonitor taskbar widget configuration |
 | **KDE Plasma 6 (Desktop)** | `~/.config/kwinrc` | KDE Layer | KWin effects, tiling splits, Xwayland 2x HiDPI, Wayland launcher |
 | | `~/.config/kglobalshortcutsrc` | KDE Layer | Global keyboard shortcuts for tiling, cube, overview |
-| **GNOME (Desktop)** | `~/.config/burn-my-windows/profiles/*.conf` | GNOME Layer | Burn My Windows window animation profiles (500ms, portal disabled) |
-| **Shell & Prompt** | `~/.zshrc` | Base | Zsh configuration (Zim, eza, fzf, bat) |
-| | `~/.zimrc` | Base | Zim module declarations |
-| | `~/.p10k.zsh` | Base | Powerlevel10k theme configuration |
-| | `~/.config/fish/config.fish` | Base | Fish shell aliases and environment initialization |
-| **Terminal Emulators** | `~/.config/ghostty/config` | Base | Ghostty (TokyoNight Moon theme, JetBrainsMono Nerd Font) |
-| | `~/.config/kitty/kitty.conf` | Base | Kitty terminal configuration |
-| | `~/.config/alacritty/alacritty.yml` | Base | Alacritty terminal configuration |
-| **Editor** | `~/.config/zed/settings.json` | Base | Zed editor (VSCode keybindings, One Dark theme) |
-| **Version Control & CLI** | `~/.gitconfig` | Base | Git global configuration (aliases, default branches) |
-| | `~/.config/gitmoji-nodejs/config.json` | Base | Gitmoji commit emoji configuration |
-| | `~/.config/fastfetch/config.jsonc` | Base | Fastfetch system information display layout |
-| **Input Method (Fcitx5 & Rime)** | `~/.config/fcitx5/config` | Base | Fcitx5 shortcuts and core behavior settings |
-| | `~/.config/fcitx5/profile` | Base | Input method list (Default US + Mint Rime Double Pinyin) |
-| | `~/.config/fcitx5/conf/classicui.conf` | Base | UI theme (Mint Dark Green, MiSans font, 9 candidates) |
-| | `~/.config/fcitx5/conf/notifications.conf`| Base | Notification suppression (KDE / GNOME diagnostic warnings) |
-| | `~/.local/share/fcitx5/rime/default.custom.yaml` | Base | Rime global overrides (Xiaohe double pinyin, 9 candidates) |
-| | `~/.local/share/fcitx5/rime/double_pinyin_flypy.custom.yaml` | Base | Xiaohe double pinyin custom page size (9 candidates) |
-| | `~/.local/share/fcitx5/rime/rime_mint.custom.yaml` | Base | Mint full pinyin custom page size (9 candidates) |
-| | `~/.local/share/fcitx5/rime/rime_mint_flypy.custom.yaml` | Base | Mint double pinyin custom page size (9 candidates) |
-| | `~/.local/share/fcitx5/rime/weasel.custom.yaml` | Base | Weasel frontend style override (MiSans font, mint_dark_green) |
-| **System & Environment** | `~/.config/fontconfig/fonts.conf` | Base | Fontconfig rendering, Simplified Chinese CJK & Nerd Font fallback chains |
-| | `~/.config/environment.d/im.conf` | Base | Clean Wayland input method environment variables |
-| | `~/.ssh/config` | Base | SSH client host configurations |
-| | `~/.proxy.sh` | Base | Shell proxy environment toggle helper |
+| **GNOME (Desktop)** | `~/.config/burn-my-windows/profiles/*.conf` | GNOME Layer | Burn My Windows animation profiles |
+| **Shell & Prompt** | `~/.zshrc`, `~/.zimrc`, `~/.p10k.zsh` | Linux | Zsh with Zim framework, Powerlevel10k, `eza`, `fzf`, and `bat` |
+| | `~/.config/fish/config.fish` | Linux | Fish shell aliases and environment initialization |
+| | `~/.bashrc`, `~/.elvish/rc.elv`, `~/.config/starship.toml` | Cross-platform | Bash, Elvish, and Starship prompt configuration |
+| **Terminal Emulators** | `~/.config/ghostty/config` | Linux | Ghostty (TokyoNight Moon theme, JetBrainsMono Nerd Font) |
+| | `~/.config/kitty/kitty.conf`, `~/.config/alacritty/alacritty.yml` | Linux | Kitty and Alacritty terminal configurations |
+| **Editor** | `~/.config/zed/settings.json` | Linux | Zed editor (VSCode keybindings, One Dark theme) |
+| **Version Control & CLI** | `~/.gitconfig`, `~/.gitignore`, `~/.config/git/attributes` | Cross-platform | Rendered from `.gitconfig.tera` (`delta`, `difftastic`, GPG signing, aliases) plus global ignore & attributes |
+| | `~/.config/jj/config.toml` | NixOS / Linux | Jujutsu (`jj`) configuration (`delta` pager, GPG signing, aliases) |
+| | `~/.config/fastfetch/config.jsonc` | Linux | Fastfetch system information layout |
+| **Input Method (Fcitx5 & Rime)** | `~/.config/fcitx5/` | Linux | Fcitx5 shortcuts, input method list, Mint Dark Green UI, notifications |
+| | `~/AppData/Roaming/rime/` / `~/.local/share/fcitx5/rime/` | Cross-platform | Unified `rime/` schemas (Xiaohe double pinyin, Mint Pinyin, Wanxiang model, Weasel style) |
+| **System & Network** | `~/.config/fontconfig/fonts.conf` | Linux | Fontconfig rendering, Simplified Chinese CJK & Nerd Font fallback chains |
+| | `~/.config/environment.d/im.conf` | Linux | Clean Wayland input method environment variables |
+| | `~/.ssh/config` | Cross-platform | SSH client host configurations |
 
 ---
 
-## 🛠️ Daily Workflow & Maintenance (mise)
+## 🛠️ Daily Workflow & Maintenance (`mise`)
 
-All operations on non-NixOS systems are driven by `mise`:
+All operations on Windows and non-NixOS Linux systems are driven by `mise`:
 
 ```bash
-# Check the deployment status and differences
+# Check deployment status and differences
 mise dot status
 mise dot diff
 
-# Apply pending updates or restore symlinks
+# Apply pending updates, render templates, or restore symlinks
 mise dot apply
 
 # Force overwrite conflicting files and deploy
@@ -195,13 +204,13 @@ mise run fcitx5:restart
 
 ## ⌨️ Input Method & Desktop Notes
 
-Configured for **NixOS / Arch Linux / Fedora (Wayland - GNOME / KDE Plasma 6)**:
-- **Input Method**: Fcitx 5 powered by Rime (Mint Pinyin / Oh-My-Rime schema with Xiaohe Double Pinyin and Wanxiang dictionary).
+Configured for **NixOS / Arch Linux / Fedora (Wayland - GNOME / KDE Plasma 6)** and **Windows 11 (Weasel)**:
+- **Input Method**: Fcitx 5 / Weasel powered by Rime (Mint Pinyin / Oh-My-Rime schema with Xiaohe Double Pinyin and Wanxiang language model).
 - **Theme**: `mint-dark-green` (`fcitx5-theme-mint`) deployed to `~/.local/share/fcitx5/themes/` (declaratively managed by Home Manager on NixOS).
 - **Fonts**:
   - `Inter` / `Source Serif 4` / `Noto CJK SC`: Primary UI and document font stack.
   - `Sarasa Term SC`: Monospace and Nerd Font CJK fallback (prevents fallback to CL/JP/TC glyphs).
-  - `MiSans`: Primary font for Fcitx5 candidates and UI.
-  - `JetBrainsMono Nerd Font`: Used in Ghostty and Zed.
+  - `MiSans`: Primary font for Fcitx5 and Weasel candidates.
+  - `JetBrainsMono Nerd Font`: Used in Ghostty, Zed, and Windows Terminal.
   - `MesloLGS NF`: Used in Kitty, Alacritty, and Powerlevel10k.
-- **Wayland Protocol**: Native Wayland `text-input-v3` is utilized without legacy `QT_IM_MODULE` conflicts.
+- **Wayland Protocol**: In KDE Plasma 6 and GNOME Wayland sessions, native Wayland `text-input-v3` is utilized without legacy `QT_IM_MODULE` conflicts.
