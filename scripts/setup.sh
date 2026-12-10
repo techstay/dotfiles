@@ -166,20 +166,15 @@ configure_desktop() {
   fi
 }
 
-# 5. Global Tooling (pnpm gitmoji-cli, etc.)
+# 5. Global Tooling
 install_cli_tools() {
-  log "Installing global CLI tools..."
+  log "Configuring global CLI tooling directory..."
   if command -v pnpm >/dev/null 2>&1; then
     local pnpm_home="${PNPM_HOME:-$HOME/.local/share/pnpm}"
     mkdir -p "$pnpm_home" "$HOME/.local/bin"
     export PNPM_HOME="$pnpm_home"
     export PATH="$PNPM_HOME:$PATH"
     pnpm config set global-bin-dir "$pnpm_home" 2>/dev/null || true
-    if ! command -v gitmoji >/dev/null 2>&1; then
-      info "Installing gitmoji-cli via pnpm..."
-      pnpm add -g gitmoji-cli
-      ln -sf "$pnpm_home/gitmoji" "$HOME/.local/bin/gitmoji"
-    fi
   fi
 }
 

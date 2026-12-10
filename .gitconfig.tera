@@ -1,0 +1,198 @@
+# ==============================================================================
+# Git Configuration Template (Rendered by mise via Tera)
+# ==============================================================================
+
+[user]
+	name = techstay
+	email = techstay@proton.me
+	signingKey = 3E002217712EBA30A53D485F7CDDF9CBDDF9BF2E
+
+[core]
+{%- if os() == "windows" %}
+	editor = nvim
+	autocrlf = input
+{%- else %}
+	editor = vim
+	autocrlf = input
+{%- endif %}
+	longpaths = true
+	pager = delta
+	commitGraph = true
+	untrackedCache = true
+
+[init]
+	defaultBranch = main
+
+[commit]
+	gpgsign = true
+	verbose = true
+
+[tag]
+	gpgsign = true
+	forceSignAnnotated = true
+	sort = version:refname
+
+[branch]
+	sort = -committerdate
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+	submodule = log
+	tool = difftastic
+
+[diff "lockb"]
+	textconv = bun
+	binary = true
+
+[difftool]
+	prompt = false
+
+[difftool "difftastic"]
+	cmd = difft "$LOCAL" "$REMOTE"
+
+[pager]
+	difftool = true
+
+[delta]
+	navigate = true
+	light = false
+	line-numbers = true
+	side-by-side = false
+
+[merge]
+	conflictStyle = zdiff3
+
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[rebase]
+	autosquash = true
+	autoStash = true
+	updateRefs = true
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+	recurseSubmodules = on-demand
+
+[fetch]
+	prune = true
+	pruneTags = true
+	writeCommitGraph = true
+
+[submodule]
+	recurse = true
+
+[status]
+	submoduleSummary = true
+
+[help]
+	autocorrect = 30
+
+[alias]
+	aa = add -A .
+	br = branch
+	co = checkout
+	cp = cherry-pick
+	st = status
+	d = diff
+	dft = difftool
+	l = log --oneline --decorate --all --graph
+	ci = commit -m
+	can = commit --amend --no-edit
+	amend = commit --amend -m
+	fix = commit --fixup
+	rb = rebase
+	ri = rebase -i
+	rc = rebase --continue
+	rs = rebase --skip
+	ra = rebase --abort
+	sa = stash apply
+	sl = stash list
+	sw = switch
+	sp = stash pop
+	unstage = reset HEAD --
+	supdate = submodule update --remote --merge
+	branches = branch -a --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) %(color:green)(%(committerdate:relative)) [%(authorname)]' --sort=-committerdate
+	last = log -1 HEAD --stat
+
+[url "git@github.com:"]
+	insteadOf = gh:
+
+[url "git@gitlab.com:"]
+	insteadOf = gl:
+
+[url "git@github.com:techstay/"]
+	insteadOf = my:
+
+[safe]
+	directory = *
+
+[interactive]
+	diffFilter = delta --color-only
+
+[color]
+	ui = true
+
+[color "diff-highlight"]
+	oldNormal = red bold
+	oldHighlight = red bold 52
+	newNormal = green bold
+	newHighlight = green bold 22
+
+[color "diff"]
+	meta = 11
+	frag = magenta bold
+	func = 146 bold
+	commit = yellow bold
+	old = red bold
+	new = green bold
+	whitespace = red reverse
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[feature]
+	manyFiles = true
+
+[index]
+	skipHash = false
+
+{%- if os() == "windows" %}
+[gpg]
+	program = C:\\Program Files\\GnuPG\\bin\\gpg.exe
+
+[sequence]
+	editor = code --wait
+
+[credential]
+	helper = manager
+
+[credential "https://github.com"]
+	provider = github
+	helper = 
+	helper = !'C:\\Users\\techs\\scoop\\apps\\gh\\current\\bin\\gh.exe' auth git-credential
+
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !'C:\\Users\\techs\\scoop\\apps\\gh\\current\\bin\\gh.exe' auth git-credential
+{%- else %}
+[credential]
+	helper = cache --timeout=36000
+
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential
+{%- endif %}

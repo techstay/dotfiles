@@ -2,6 +2,18 @@
 
 let
   repoRoot = ../..;
+  renderTeraLinux = text:
+    let
+      parts = pkgs.lib.splitString "{%- if os() == \"windows\" %}\n" text;
+      head = builtins.head parts;
+      rest = builtins.tail parts;
+      takeElse = seg:
+        let
+          elseParts = pkgs.lib.splitString "{%- else %}\n" seg;
+          afterElse = builtins.elemAt elseParts 1;
+          endParts = pkgs.lib.splitString "\n{%- endif %}" afterElse;
+        in (builtins.elemAt endParts 0) + (builtins.elemAt endParts 1);
+    in head + builtins.concatStringsSep "" (map takeElse rest);
 in {
   imports = [
     ./gnome-dconf.nix
@@ -26,8 +38,7 @@ in {
     ".zshrc".source = repoRoot + "/.zshrc";
     ".zimrc".source = repoRoot + "/.zimrc";
     ".p10k.zsh".source = repoRoot + "/.p10k.zsh";
-    ".gitconfig".source = repoRoot + "/.gitconfig";
-    ".proxy.sh".source = repoRoot + "/.proxy.sh";
+    ".gitconfig".text = renderTeraLinux (builtins.readFile (repoRoot + "/.gitconfig.tera"));
     ".ssh/config".source = repoRoot + "/.ssh/config";
   };
 
@@ -40,7 +51,6 @@ in {
     "fish/config.fish".source = repoRoot + "/.config/fish/config.fish";
     "fastfetch/config.jsonc".source = repoRoot + "/.config/fastfetch/config.jsonc";
     "fontconfig/fonts.conf".source = repoRoot + "/.config/fontconfig/fonts.conf";
-    "gitmoji-nodejs/config.json".source = repoRoot + "/.config/gitmoji-nodejs/config.json";
     "jj/config.toml".source = repoRoot + "/.config/jj/config.toml";
     "burn-my-windows/profiles/1748634062383024.conf".source =
       repoRoot + "/.config/burn-my-windows/profiles/1748634062383024.conf";
@@ -55,15 +65,15 @@ in {
   # XDG data files: Rime custom schemas + Mint Dark Green (碧月青) fcitx5 theme
   xdg.dataFile = {
     "fcitx5/rime/default.custom.yaml".source =
-      repoRoot + "/.local/share/fcitx5/rime/default.custom.yaml";
+      repoRoot + "/rime/default.custom.yaml";
     "fcitx5/rime/double_pinyin_flypy.custom.yaml".source =
-      repoRoot + "/.local/share/fcitx5/rime/double_pinyin_flypy.custom.yaml";
+      repoRoot + "/rime/double_pinyin_flypy.custom.yaml";
     "fcitx5/rime/rime_mint.custom.yaml".source =
-      repoRoot + "/.local/share/fcitx5/rime/rime_mint.custom.yaml";
+      repoRoot + "/rime/rime_mint.custom.yaml";
     "fcitx5/rime/rime_mint_flypy.custom.yaml".source =
-      repoRoot + "/.local/share/fcitx5/rime/rime_mint_flypy.custom.yaml";
+      repoRoot + "/rime/rime_mint_flypy.custom.yaml";
     "fcitx5/rime/weasel.custom.yaml".source =
-      repoRoot + "/.local/share/fcitx5/rime/weasel.custom.yaml";
+      repoRoot + "/rime/weasel.custom.yaml";
 
     # Declarative Mint Dark Green theme (icons sourced directly from nixpkgs fcitx5)
     "fcitx5/themes/mint-dark-green/arrow.svg".source =
