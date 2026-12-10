@@ -49,6 +49,7 @@
     # Themes, Icons & GNOME customization tools
     whitesur-gtk-theme
     tela-icon-theme
+    bibata-cursors
     numix-gtk-theme
     numix-icon-theme-circle
     gnome-tweaks

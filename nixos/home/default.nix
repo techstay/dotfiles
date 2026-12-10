@@ -11,6 +11,16 @@ in {
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.11";
 
+  # Sharp-cornered Bibata Original cursor across Wayland, XWayland & GTK
+  home.pointerCursor = {
+    enable = true;
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Original-Classic";
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+  };
+
   # Home-level dotfiles mounted directly from this repository (single source of truth)
   home.file = {
     ".zshrc".source = repoRoot + "/.zshrc";

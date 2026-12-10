@@ -7,6 +7,8 @@ in {
     "org/gnome/desktop/interface" = {
       gtk-theme = "WhiteSur-Light";
       icon-theme = "Tela";
+      cursor-theme = "Bibata-Original-Classic";
+      cursor-size = 24;
       scaling-factor = mkUint32 2;
     };
 
