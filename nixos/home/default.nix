@@ -31,6 +31,7 @@ in {
     "fastfetch/config.jsonc".source = repoRoot + "/.config/fastfetch/config.jsonc";
     "fontconfig/fonts.conf".source = repoRoot + "/.config/fontconfig/fonts.conf";
     "gitmoji-nodejs/config.json".source = repoRoot + "/.config/gitmoji-nodejs/config.json";
+    "jj/config.toml".source = repoRoot + "/.config/jj/config.toml";
     "burn-my-windows/profiles/1748634062383024.conf".source =
       repoRoot + "/.config/burn-my-windows/profiles/1748634062383024.conf";
 
