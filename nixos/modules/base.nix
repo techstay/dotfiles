@@ -54,7 +54,11 @@
 
   # Remote access, Shells, GnuPG & dynamic binary compatibility
   services.openssh.enable = true;
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableCompletion = false;
+    promptInit = "";
+  };
   programs.fish.enable = true;
   programs.nix-ld.enable = true;
   programs.nh = {
