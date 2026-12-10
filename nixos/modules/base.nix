@@ -57,6 +57,10 @@
   programs.zsh.enable = true;
   programs.fish.enable = true;
   programs.nix-ld.enable = true;
+  programs.nh = {
+    enable = true;
+    flake = "/home/${username}/.dotfiles";
+  };
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = false;
@@ -152,5 +156,16 @@
     shellcheck
     shfmt
     mise
+
+    # Nix helper & fun CLI toys
+    nix-output-monitor
+    nvd
+    cava
+    cmatrix
+    asciiquarium-transparent
+    lolcat
+    sl
+    cbonsai
+    pipes-rs
   ];
 }

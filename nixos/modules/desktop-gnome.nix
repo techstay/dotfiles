@@ -69,5 +69,6 @@
     gnomeExtensions.burn-my-windows
     gnomeExtensions.compiz-windows-effect
     gnomeExtensions.compiz-alike-magic-lamp-effect
+    gnomeExtensions.desktop-cube
   ];
 }

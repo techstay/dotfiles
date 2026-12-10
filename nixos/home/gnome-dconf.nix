@@ -45,6 +45,7 @@ in {
         "burn-my-windows@schneegans.github.com"
         "compiz-windows-effect@hermes83.github.com"
         "compiz-alike-magic-lamp-effect@hermes83.github.com"
+        "desktop-cube@schneegans.github.com"
       ];
     };
 
