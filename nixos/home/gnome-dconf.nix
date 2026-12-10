@@ -31,6 +31,15 @@ in {
     "org/gnome/shell" = {
       always-show-log-out = true;
       disable-user-extensions = false;
+      favorite-apps = [
+        "firefox.desktop"
+        "com.mitchellh.ghostty.desktop"
+        "org.gnome.Calendar.desktop"
+        "org.gnome.Music.desktop"
+        "org.gnome.TextEditor.desktop"
+        "org.gnome.Nautilus.desktop"
+        "org.gnome.SystemMonitor.desktop"
+      ];
       enabled-extensions = [
         "user-theme@gnome-shell-extensions.gcampax.github.com"
         "apps-menu@gnome-shell-extensions.gcampax.github.com"
@@ -38,7 +47,6 @@ in {
         "dash-to-dock@micxgx.gmail.com"
         "just-perfection-desktop@just-perfection"
         "appindicatorsupport@rgcjonas.gmail.com"
-        "blur-my-shell@aunetx"
         "caffeine@patapon.info"
         "Vitals@CoreCoding.com"
         "logomenu@aryan_k"
@@ -64,6 +72,10 @@ in {
 
     "org/gnome/shell/extensions/burn-my-windows" = {
       active-profile = "/home/${username}/.config/burn-my-windows/profiles/1748634062383024.conf";
+    };
+
+    "org/gnome/shell/extensions/ncom/github/hermes83/compiz-alike-magic-lamp-effect" = {
+      duration = 200.0;
     };
   };
 }
